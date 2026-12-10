@@ -14,7 +14,7 @@
  ********************************************************************/
 
 #include <gtest/gtest.h>
-#include "osal.h"
+#include "pnet_osal.h"
 
 OS_MAIN (int argc, char * argv[])
 {

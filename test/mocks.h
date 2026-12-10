@@ -25,7 +25,7 @@ extern "C" {
 #include "pnet_options.h"
 #include "pnet_api.h"
 #include "pf_includes.h"
-#include "osal.h"
+#include "pnet_osal.h"
 
 typedef struct mock_frame
 {

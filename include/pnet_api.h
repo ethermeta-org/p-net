@@ -500,10 +500,10 @@ typedef enum pnet_submodule_dir
 /**
  * Submodule flags.
  */
-#define PNET_SMF_IM_CARRIER    BIT (0) /** The submodule is an I&M carrier. */
-#define PNET_SMF_IM_MODULE_REP BIT (1) /** The submodule is an I&M
+#define PNET_SMF_IM_CARRIER    PNAL_BIT (0) /** The submodule is an I&M carrier. */
+#define PNET_SMF_IM_MODULE_REP PNAL_BIT (1) /** The submodule is an I&M
                                            representative for the module. */
-#define PNET_SMF_IM_DEVICE_REP BIT (2) /** The submodule is an I&M
+#define PNET_SMF_IM_DEVICE_REP PNAL_BIT (2) /** The submodule is an I&M
                                            representative for the device. */
 
 /*

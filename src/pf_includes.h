@@ -27,8 +27,8 @@ extern "C" {
 
 #include "pnet_options.h"
 #include "pnal.h"
-#include "osal.h"
-#include "osal_log.h"
+#include "pnet_osal.h"
+#include "pnet_osal_log.h"
 
 #include "pnet_api.h"
 #include "pf_driver.h"

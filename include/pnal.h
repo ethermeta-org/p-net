@@ -33,8 +33,6 @@ extern "C" {
 #include <stdint.h>
 #include <stdbool.h>
 
-#include "osal.h"
-
 /**
  * Operating system dependent configuration, opaque to the stack.
  *
@@ -106,6 +104,7 @@ typedef intptr_t pnal_socket_t;
     ((uint32_t)((c)&0xff) << 8) | (uint32_t)((d)&0xff))
 
 #define PNAL_MAKEU16(a, b) (((uint16_t)((a)&0xff) << 8) | (uint16_t)((b)&0xff))
+#define PNAL_BIT(n)        (1U << (n))
 
 #define PNAL_INET_ADDRSTR_SIZE 16 /** Incl termination */
 #define PNAL_ETH_ADDRSTR_SIZE  18 /** Incl termination */
@@ -122,15 +121,15 @@ typedef intptr_t pnal_socket_t;
  * IEEE 802.3 Medium Attachment Units (MAUs)", object
  * "IANAifMauAutoNegCapBits"
  */
-#define PNAL_ETH_AUTONEG_CAP_1000BaseT_FULL_DUPLEX BIT (0)
-#define PNAL_ETH_AUTONEG_CAP_1000BaseT_HALF_DUPLEX BIT (1)
-#define PNAL_ETH_AUTONEG_CAP_1000BaseX_FULL_DUPLEX BIT (2)
-#define PNAL_ETH_AUTONEG_CAP_1000BaseX_HALF_DUPLEX BIT (3)
-#define PNAL_ETH_AUTONEG_CAP_100BaseTX_FULL_DUPLEX BIT (10)
-#define PNAL_ETH_AUTONEG_CAP_100BaseTX_HALF_DUPLEX BIT (11)
-#define PNAL_ETH_AUTONEG_CAP_10BaseT_FULL_DUPLEX   BIT (13)
-#define PNAL_ETH_AUTONEG_CAP_10BaseT_HALF_DUPLEX   BIT (14)
-#define PNAL_ETH_AUTONEG_CAP_UNKNOWN               BIT (15)
+#define PNAL_ETH_AUTONEG_CAP_1000BaseT_FULL_DUPLEX PNAL_BIT (0)
+#define PNAL_ETH_AUTONEG_CAP_1000BaseT_HALF_DUPLEX PNAL_BIT (1)
+#define PNAL_ETH_AUTONEG_CAP_1000BaseX_FULL_DUPLEX PNAL_BIT (2)
+#define PNAL_ETH_AUTONEG_CAP_1000BaseX_HALF_DUPLEX PNAL_BIT (3)
+#define PNAL_ETH_AUTONEG_CAP_100BaseTX_FULL_DUPLEX PNAL_BIT (10)
+#define PNAL_ETH_AUTONEG_CAP_100BaseTX_HALF_DUPLEX PNAL_BIT (11)
+#define PNAL_ETH_AUTONEG_CAP_10BaseT_FULL_DUPLEX   PNAL_BIT (13)
+#define PNAL_ETH_AUTONEG_CAP_10BaseT_HALF_DUPLEX   PNAL_BIT (14)
+#define PNAL_ETH_AUTONEG_CAP_UNKNOWN               PNAL_BIT (15)
 
 /**
  * Ethernet MAU type (not exhaustive).
@@ -715,10 +714,10 @@ typedef enum {
  * MRP domain state.
  */
 typedef enum {
-  domain_state_disabled = BIT(0),
-  domain_state_undefined = BIT(1),
-  domain_state_ring_open = BIT(2),
-  domain_state_reserved = BIT(3),
+  domain_state_disabled = PNAL_BIT (0),
+  domain_state_undefined = PNAL_BIT (1),
+  domain_state_ring_open = PNAL_BIT (2),
+  domain_state_reserved = PNAL_BIT (3),
 } mrp_domain_state_flags_t;
 
 /**
